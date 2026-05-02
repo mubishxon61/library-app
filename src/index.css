@@ -1,0 +1,89 @@
+:root {
+  --ink: #1a1410;
+  --ink2: #3d342a;
+  --ink3: #6b5e52;
+  --cream: #faf7f2;
+  --cream2: #f0ebe1;
+  --cream3: #e4ddd0;
+  --amber: #c9813a;
+  --amber2: #e8a05a;
+  --amber-light: #fdf0e0;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --green: #27654a;
+  --green-light: #e8f5ee;
+  --blue: #2c5282;
+  --blue-light: #ebf2ff;
+  --shadow: 0 2px 12px rgba(26,20,16,0.08);
+  --shadow-lg: 0 8px 32px rgba(26,20,16,0.12);
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--cream3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink3); }
+
+/* Form elements */
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color .2s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--cream2); }
+thead th {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-align: left;
+  border-bottom: 1px solid var(--cream3);
+}
+tbody tr { border-bottom: 1px solid var(--cream3); transition: background .15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--cream); }
+tbody td { padding: 12px 16px; font-size: 13px; color: var(--ink2); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .auth-left { display: none !important; }
+  .auth-right { width: 100% !important; padding: 48px 32px !important; }
+}
